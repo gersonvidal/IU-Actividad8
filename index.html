@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Registro de Personal</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --primary: #1d4ed8;
+        --primary-hover: #1e40af;
+        --secondary: #64748b;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #dbe3ee;
+        --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        --radius: 16px;
+        --nav-bg: #0f172a;
+        --nav-link: #cbd5e1;
+        --nav-link-hover: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.5;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      header,
+      footer {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 1rem 1.5rem;
+      }
+
+      header {
+        border-bottom: 4px solid var(--primary);
+      }
+
+      .header-content,
+      .footer-content,
+      .navbar-content {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+      }
+
+      .header-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .header-subtitle {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+      }
+
+      .navbar {
+        background: var(--nav-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .navbar-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 0;
+      }
+
+      .brand {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        color: var(--nav-link);
+        padding: 0.55rem 0.9rem;
+        border-radius: 10px;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--nav-link-hover);
+      }
+
+      main {
+        flex: 1;
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 2rem 1.5rem 3rem;
+        position: relative;
+      }
+
+      .screen {
+        display: none;
+      }
+
+      #login {
+        display: block;
+      }
+
+      #registro:target {
+        display: block;
+      }
+
+      #registro:target ~ #login {
+        display: none;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .page-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .form-card {
+        padding: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .section-text {
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+      }
+
+      .context-box {
+        display: grid;
+        gap: 0.35rem;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .context-box strong {
+        font-size: 0.98rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .field.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 700;
+        font-size: 0.96rem;
+      }
+
+      .required {
+        color: #dc2626;
+        margin-left: 0.2rem;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--text);
+        font-size: 1rem;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+      }
+
+      .field-hint {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 140px;
+        padding: 0.85rem 1.15rem;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        font-size: 0.96rem;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--secondary);
+        border-color: var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: #f8fafc;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--primary);
+        border-color: #bfdbfe;
+      }
+
+      .btn-ghost:hover {
+        background: #eff6ff;
+      }
+
+      .side-panel {
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .side-block {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+
+      .side-block h3 {
+        font-size: 1rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .side-block p,
+      .side-block li {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      .side-block ul {
+        padding-left: 1.1rem;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .login-wrapper {
+        min-height: 70vh;
+        display: grid;
+        place-items: center;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 460px;
+        padding: 2rem;
+      }
+
+      .login-badge {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1e3a8a;
+        border: 1px solid #bfdbfe;
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      footer {
+        border-top: 4px solid var(--primary);
+        text-align: center;
+      }
+
+      .footer-content {
+        font-size: 0.95rem;
+        color: #cbd5e1;
+      }
+
+      @media (max-width: 900px) {
+        .page-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .actions,
+        .nav-links {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .navbar-content {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .header-title {
+          font-size: 1.35rem;
+        }
+
+        .login-card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1 class="header-title">Sistema de Registro de Personal</h1>
+        <p class="header-subtitle">
+          Alta y gestión de registros internos de colaboradores
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section id="registro" class="screen" aria-labelledby="form-title">
+        <div class="page-layout">
+          <section class="card form-card">
+            <h2 id="form-title" class="section-title">Nuevo registro</h2>
+            <p class="section-text">
+              Complete la información del colaborador para crear un nuevo
+              registro dentro del sistema.
+            </p>
+
+            <div class="context-box" aria-label="Contexto del formulario">
+              <strong>¿Qué se registra aquí?</strong>
+              <p>
+                Este formulario se utiliza para dar de alta personal
+                administrativo, operativo o de supervisión. Use nombres y
+                apellidos tal como aparecen en el documento oficial.
+              </p>
+            </div>
+
+            <form>
+              <div class="form-grid">
+                <div class="field full-width">
+                  <label for="first-name">
+                    Nombre(s)<span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="first-name"
+                    name="first_name"
+                    placeholder="Ejemplo: Juan Carlos"
+                    autocomplete="given-name"
+                  />
+                  <p class="field-hint">
+                    Escriba uno o más nombres del colaborador.
+                  </p>
+                </div>
+
+                <div class="field">
+                  <label for="last-name-father">
+                    Apellido paterno<span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="last-name-father"
+                    name="last_name_father"
+                    placeholder="Ejemplo: Pérez"
+                    autocomplete="family-name"
+                  />
+                  <p class="field-hint">
+                    Escriba el apellido paterno sin abreviaturas.
+                  </p>
+                </div>
+
+                <div class="field">
+                  <label for="last-name-mother">
+                    Apellido materno<span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="last-name-mother"
+                    name="last_name_mother"
+                    placeholder="Ejemplo: Hernández"
+                  />
+                  <p class="field-hint">
+                    Escriba el apellido materno sin abreviaturas.
+                  </p>
+                </div>
+
+                <div class="field full-width">
+                  <label for="role"> Rol<span class="required">*</span> </label>
+                  <select id="role" name="role">
+                    <option value="">Seleccione un rol</option>
+                    <option value="administrativo">Administrativo</option>
+                    <option value="operativo">Operativo</option>
+                    <option value="supervisor">Supervisor</option>
+                    <option value="gerencia">Gerencia</option>
+                  </select>
+                  <p class="field-hint">
+                    Seleccione la función principal que desempeñará en la
+                    organización.
+                  </p>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">
+                  Guardar registro
+                </button>
+                <button type="reset" class="btn btn-secondary">
+                  Limpiar campos
+                </button>
+                <a href="#login" class="btn btn-ghost"> Cancelar y volver </a>
+              </div>
+            </form>
+          </section>
+
+          <aside class="card side-panel" aria-label="Ayuda lateral">
+            <div class="side-block">
+              <h3>Guía rápida</h3>
+              <ul>
+                <li>Complete todos los campos obligatorios.</li>
+                <li>Use nombres reales y bien escritos.</li>
+                <li>Revise el rol antes de guardar el registro.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="login" class="screen" aria-labelledby="login-title">
+        <div class="login-wrapper">
+          <section class="card login-card">
+            <span class="login-badge">Acceso de administrador</span>
+            <h2 id="login-title" class="section-title">Iniciar sesión</h2>
+
+            <form class="login-form">
+              <div class="field">
+                <label for="email">Correo institucional</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="admin@empresa.com"
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="field">
+                <label for="password">Contraseña</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Ingrese su contraseña"
+                  autocomplete="current-password"
+                />
+              </div>
+
+              <div
+                class="actions"
+                style="margin-top: 0.5rem; padding-top: 0; border-top: none"
+              >
+                <a href="#registro" class="btn btn-primary">Login</a>
+                <button type="reset" class="btn btn-secondary">Limpiar campos</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        © Copyright 2026 - Sistema de Registro de Personal
+      </div>
+    </footer>
+  </body>
+</html>
